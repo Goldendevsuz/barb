@@ -188,7 +188,7 @@ class BarberSignupAPIView(views.APIView):
 class BarbershopViewSet(viewsets.ModelViewSet):
     queryset = Barbershop.objects.all()
     serializer_class = BarbershopSerializer
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
 
 class BarberScheduleViewSet(viewsets.ModelViewSet):

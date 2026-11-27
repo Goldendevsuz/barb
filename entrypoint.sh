@@ -12,19 +12,18 @@ if [ "$SERVICE" = "web" ]; then
     echo "🎨 Collecting static files..."
     python manage.py collectstatic --noinput
 
-    echo "👤 Creating superuser (admin/admin) if not exists..."
-    python -c "
-from django.contrib.auth import get_user_model
+    if [ -n "$DJANGO_ADMIN_PASSWORD" ]; then
+        echo "👤 Creating superuser 'admin' if not exists..."
+        python -c "
 import django, os
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
+from django.contrib.auth import get_user_model
 U = get_user_model()
 if not U.objects.filter(username='admin').exists():
-    U.objects.create_superuser('admin', 'admin@example.com', 'admin')
-    print('  ✅ Superuser created: admin / admin')
-else:
-    print('  ⏭️  Superuser already exists')
+    U.objects.create_superuser('admin', 'admin@example.com', os.environ['DJANGO_ADMIN_PASSWORD'])
 "
+    fi
     echo "🔧 Env check..."
     python -c "import core.envs; print(core.envs.env_debug_summary())"
 
