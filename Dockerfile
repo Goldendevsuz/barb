@@ -1,5 +1,5 @@
 # ── Builder Stage ─────────────────────────────────────────────────────────────
-FROM python:3.11-slim AS builder
+FROM python:3.12-slim AS builder
 
 # Install Astral uv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uv/bin/uv
@@ -27,7 +27,7 @@ RUN uv pip install --no-cache -r requirements.txt
 
 
 # ── Final Stage ───────────────────────────────────────────────────────────────
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
