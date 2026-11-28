@@ -85,7 +85,7 @@ python barber/bot.py
 - **Bot va Django alohida prosesslarda ishlaydi** — ikki terminal oynasi kerak
 - **`@sync_to_async`** — barcha Django ORM chaqiruvlari bot.py'da shu decorator orqali
 - **`sys.path.insert(0, ...)`** — bot.py Django'ni topishi uchun path manually set qilingan
-- Admin panel: `http://127.0.0.1:8000/admin/` — username: admin, password: admin
+- Admin panel: `http://127.0.0.1:8000/admin/`
 - Bot birinchi `/start` da Client yaratadi; telefon raqam birinchi navbatda so'raladi
 - Booking `status` fieldini faqat admin paneldan o'zgartirish mumkin
 

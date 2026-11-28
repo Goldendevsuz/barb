@@ -54,7 +54,7 @@ python manage.py migrate
 
 # 5. Superuser yaratish (admin/admin)
 python manage.py createsuperuser
-# Username: admin | Password: admin
+# Login va parolni o'zingiz kiritasiz
 ```
 
 ## Ishga tushirish
@@ -117,3 +117,11 @@ Admin panelga kiring: http://127.0.0.1:8000/admin/
 
 > **Eslatma:** Bot va Django server bir vaqtda ish vaqtida bo'lishi kerak.
 > Bot alohida terminal oynasida ishga tushiriladi.
+
+## Holati
+
+Loyiha hali tugallanmagan (beta).
+
+## Litsenziya
+
+[MIT](LICENSE)
