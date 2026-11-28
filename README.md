@@ -52,9 +52,8 @@ cp .env.example .env
 # 4. Migratsiyalarni bajarish
 python manage.py migrate
 
-# 5. Superuser yaratish (admin/admin)
+# 5. Superuser yaratish (login va parolni o'zingiz kiritasiz)
 python manage.py createsuperuser
-# Login va parolni o'zingiz kiritasiz
 ```
 
 ## Ishga tushirish
